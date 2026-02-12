@@ -107,7 +107,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-white/10 py-10 text-center text-gray-500 text-sm">
-        © 2026 FinVerse. All rights reserved.
+        © 2026 AIGent. All rights reserved.
       </footer>
 
     </main>
