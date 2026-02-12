@@ -1,3 +1,6 @@
+"use client"; // needed because Framer Motion uses client-side hooks
+
+import { motion } from "framer-motion";
 export default function Home() {
   return (
     <main className="relative min-h-screen text-white overflow-hidden bg-gradient-to-r from-[#050816] via-[#0A0F2C] to-[#140A28] bg-[length:200%_200%] animate-[gradientMove_5s_ease_infinite]">
@@ -26,7 +29,14 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative z-10 px-6 md:px-16 pt-24 pb-32 text-center">
+      <motion.section
+        className="relative z-10 px-6 md:px-16 pt-24 pb-32 text-center"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount : 0.2}}
+        transition={{ duration: 1 }}
+      >
+       
         <h1 className="text-5xl md:text-7xl font-bold leading-tight">
           Redefining <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Financial Intelligence</span>
         </h1>
@@ -44,11 +54,18 @@ export default function Home() {
             Learn More
           </button>
         </div>
-      </section>
+      
+      </motion.section>
 
       {/* Glass Feature Section */}
-      <section className="relative z-10 px-6 md:px-16 pb-32">
-        <div className="grid md:grid-cols-3 gap-8">
+      <motion.section
+        className="relative z-10 px-6 md:px-16 pb-32 grid md:grid-cols-3 gap-8"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount : 0.5}}
+        transition={{ duration: 1, delay: 0.2 }}
+      >
+        
           {[
             {
               title: "AI-Powered Forecasting",
@@ -71,8 +88,8 @@ export default function Home() {
               <p className="text-gray-400 text-sm">{item.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
+        
+      </motion.section>
 
       {/* Stats Section */}
       <section className="relative z-10 px-6 md:px-16 pb-32">
@@ -83,18 +100,30 @@ export default function Home() {
             { value: "120+", label: "Global Clients" },
             { value: "10+", label: "Years Expertise" }
           ].map((stat, i) => (
-            <div key={i}>
+            <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 30 }}           // start invisible and below
+            whileInView={{ opacity: 1, y: 0 }}       // animate into place on scroll
+            viewport={{ once: true, amount: 0.3 }}   // triggers when 30% visible
+            transition={{ duration: 0.8, delay: i * 0.2 }} // stagger each stat
+          >
               <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                 {stat.value}
               </h2>
               <p className="text-gray-400 mt-3 text-sm">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative z-10 px-6 md:px-16 pb-24">
+      <motion.section
+      className="relative z-10 px-6 md:px-16 pb-24"
+      initial={{ opacity: 0, y: 50 }}             // starts invisible, slightly below
+      whileInView={{ opacity: 1, y: 0 }}         // animates into place on scroll
+      viewport={{ once: true, amount: 0.3 }}     // triggers when 30% visible
+      transition={{ duration: 1 }}               // smooth transition
+    >
         <div className="bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-white/10 backdrop-blur-xl p-16 rounded-3xl text-center">
           <h2 className="text-3xl md:text-4xl font-bold">
             Ready to Elevate Your Financial Strategy?
@@ -103,7 +132,7 @@ export default function Home() {
             Start Now
           </button>
         </div>
-      </section>
+      </motion.section>
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-white/10 py-10 text-center text-gray-500 text-sm">
